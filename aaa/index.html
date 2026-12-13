@@ -1,0 +1,621 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little surprise for Aseel ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root{
+  --rose:#d88ba8;
+  --deep:#9d5876;
+  --ink:#694958;
+  --line:#f0cbd9;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at 15% 15%,#fff 0,transparent 30%),linear-gradient(135deg,#fff8fa,#fbe7ef);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.grain{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.10;
+  background-image:radial-gradient(#b86e8d .6px,transparent .6px);
+  background-size:9px 9px;
+}
+
+.petal{
+  position:fixed;
+  z-index:0;
+  top:-30px;
+  color:#d98cab;
+  opacity:.4;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(300deg)}
+}
+
+main{
+  position:relative;
+  z-index:1;
+  width:min(820px,92%);
+  margin:auto;
+  padding:32px 0 70px;
+}
+
+.shell{
+  background:#ffffffd9;
+  border:1px solid #f3d8e2;
+  border-radius:30px;
+  box-shadow:0 24px 70px #a65d7c17;
+  backdrop-filter:blur(12px);
+  padding:clamp(22px,5vw,48px);
+}
+
+.center{text-align:center}
+
+.tiny{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#bd819b;
+}
+
+.headline{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  color:var(--deep);
+  font-size:clamp(37px,7vw,64px);
+  line-height:1.08;
+  margin:18px 0;
+}
+
+.intro{
+  color:#9c7a89;
+  line-height:1.9;
+  font-size:14px;
+}
+
+.btn{
+  border:0;
+  border-radius:100px;
+  background:linear-gradient(135deg,#e6a9bf,#c87898);
+  color:white;
+  padding:13px 25px;
+  box-shadow:0 9px 22px #c878982e;
+  transition:.25s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.password{
+  width:min(320px,100%);
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fffafd;
+  text-align:center;
+  color:var(--ink);
+  outline:none;
+  margin:10px 0;
+}
+
+.password:focus{border-color:var(--rose)}
+
+.err{
+  height:22px;
+  color:#b75f80;
+  font-size:12px;
+}
+
+.envelope-wrap{
+  display:grid;
+  place-items:center;
+  margin:30px auto 12px;
+  min-height:190px;
+}
+
+.envelope{
+  position:relative;
+  width:210px;
+  height:140px;
+  border:0;
+  background:transparent;
+  filter:drop-shadow(0 12px 14px #9e587522);
+  transition:.3s;
+}
+
+.envelope:hover{
+  transform:translateY(-5px) rotate(-1deg);
+}
+
+.env-body{
+  position:absolute;
+  inset:22px 0 0;
+  background:#eab3c8;
+  border-radius:5px 5px 12px 12px;
+  overflow:hidden;
+}
+
+.env-body:before,.env-body:after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:0;
+  height:0;
+  border-style:solid;
+}
+
+.env-body:before{
+  left:0;
+  border-width:0 105px 80px 0;
+  border-color:transparent transparent #df9fb8 transparent;
+}
+
+.env-body:after{
+  right:0;
+  border-width:0 0 80px 105px;
+  border-color:transparent transparent #d88eaa transparent;
+}
+
+.flap{
+  position:absolute;
+  top:22px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:105px solid transparent;
+  border-right:105px solid transparent;
+  border-top:82px solid #f3c9d8;
+  transform-origin:top;
+  transition:transform .7s;
+  z-index:3;
+}
+
+.seal{
+  position:absolute;
+  z-index:4;
+  top:75px;
+  left:83px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#b9698c;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  box-shadow:0 3px 8px #9c547333;
+  transition:.2s;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+  z-index:0;
+}
+
+.envelope.open .seal{opacity:0}
+
+.tap{
+  font-size:12px;
+  color:#b07b91;
+  letter-spacing:1px;
+}
+
+.letter{
+  max-width:650px;
+  margin:26px auto 0;
+  background:#fff9fb;
+  border:1px solid #f2dce5;
+  border-radius:18px;
+  padding:clamp(22px,4vw,38px);
+  box-shadow:0 12px 30px #a65d7c0c;
+  color:#795b69;
+  line-height:2;
+  font-size:15px;
+  text-align:left;
+}
+
+.letter p{margin:0 0 17px}
+
+.signature{
+  text-align:right;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#b66f8c;
+  margin-top:25px;
+}
+
+.rule{
+  width:70px;
+  height:1px;
+  background:#e7bfd0;
+  margin:45px auto 30px;
+}
+
+.mem-title{
+  font-family:'Playfair Display',serif;
+  color:var(--deep);
+  font-size:38px;
+  font-weight:500;
+  text-align:center;
+  margin:15px 0 8px;
+}
+
+.mem-sub{
+  text-align:center;
+  color:#a88796;
+  font-size:13px;
+  margin-bottom:30px;
+}
+
+.photos{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:650px;
+  margin:auto;
+}
+
+.photo-card{
+  background:#fff;
+  padding:10px 10px 17px;
+  box-shadow:0 10px 25px #a65d7c14;
+  transform:rotate(var(--tilt));
+  border:1px solid #f2e2e8;
+}
+
+.photo-frame{
+  width:100%;
+  height:230px;
+  overflow:hidden;
+  background:#f9eaf0;
+  display:block;
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo-caption{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:#94627a;
+  margin-top:12px;
+  font-size:17px;
+}
+
+.final-card{
+  max-width:530px;
+  margin:48px auto 8px;
+  padding:25px 22px 27px;
+  background:#fffafd;
+  border:1px solid #efcfdb;
+  border-radius:7px 7px 20px 20px;
+  box-shadow:0 12px 30px #a65d7c12;
+  position:relative;
+}
+
+.final-card:before{
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:12px;
+  border-top:1px dashed #e8bfd0;
+}
+
+.final-label{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#bd819b;
+  margin:5px 0 15px;
+}
+
+.final-space{
+  min-height:105px;
+  width:100%;
+  border:0;
+  border-bottom:1px dashed #efd6e0;
+  background:transparent;
+  resize:vertical;
+  outline:none;
+  text-align:center;
+  color:#795b69;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  line-height:1.8;
+  padding:12px;
+}
+
+.final-space::placeholder{
+  color:#c7a6b5;
+  font-style:italic;
+}
+
+.footer{
+  text-align:center;
+  color:#c18da3;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:35px;
+}
+
+@media(max-width:520px){
+  main{width:94%;padding-top:14px}
+  .shell{border-radius:23px}
+  .photos{gap:12px}
+  .photo-frame{height:160px}
+  .photo-card{padding:7px 7px 13px}
+  .mem-title{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<main>
+
+<section class="shell center" id="gate">
+  <div class="tiny">A LITTLE WORLD MADE FOR YOU</div>
+  <div style="font-size:38px;color:#d58aa7;margin-top:18px">♡</div>
+
+  <h1 class="headline">A little surprise<br>for Aseil</h1>
+
+  <p class="intro">
+    Something special awaits you.<br>
+    Enter the date our friendship began to unlock it. ✧
+  </p>
+
+  <input
+    class="password"
+    id="password"
+    type="password"
+    placeholder="Enter the secret password"
+    autocomplete="off"
+  >
+
+  <br>
+  <button class="btn" id="unlock">Open ♡</button>
+
+  <div class="err" id="error" aria-live="polite"></div>
+
+  <div class="tiny" style="letter-spacing:2px;margin-top:8px">
+    MADE WITH LOVE
+  </div>
+</section>
+
+
+<section class="shell hidden" id="gift">
+
+  <header class="center">
+    <div class="tiny">JUST FOR YOU · WITH LOVE</div>
+
+    <h1 class="headline" style="font-size:clamp(34px,6vw,52px)">
+      Open when you're ready..
+    </h1>
+
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" aria-label="Open your letter">
+        <div class="env-body"></div>
+        <div class="flap"></div>
+        <div class="seal">♡</div>
+      </button>
+    </div>
+
+    <div class="tap" id="tapText">TAP THE ENVELOPE TO OPEN ♡</div>
+  </header>
+
+
+  <article class="letter hidden" id="letter">
+
+    <p>
+      Since the year is almost coming to an end, I wanted to tell you a few things, and I really hope I can find the right words to express how I feel and make you understand just how much I mean them. ♡
+    </p>
+
+    <p>
+      Maybe this year and the one before it were both equally bad for me, but this year had something different...
+    </p>
+
+    <p>
+      And that was having you by my side.
+    </p>
+
+    <p>
+      I never expected that I would get this attached to you, or that you would become such a big part of my everyday life. Somehow, without even noticing, you became one of my favorite people.
+    </p>
+
+    <p>
+      I get upset when a whole day passes without us talking. I got so used to having you around, telling you random things, laughing with you, and sharing almost every little detail of my day.
+    </p>
+
+    <p>
+      I genuinely love you so much, and I hope you know how much your presence means to me. You make things feel a little easier, even when everything else isn't going well.
+    </p>
+
+    <p>
+      Even though we only got to see each other a few times this year, exactly 7 days, every single time you looked even prettier than the time before. My eyes and my heart get SO happy whenever I see you, even if it's just through pictures, I swear.
+    </p>
+
+    <p>
+      I really hope you take good care of yourself and start seeing yourself the way I see you. You're such a smart and amazing girl, and you're capable of getting through anything (and obviously, I'm always right here beside you).
+    </p>
+
+    <p>
+      And please, please take good care of your studies because I really wanna see you become the best version of yourself. I wanna see you achieve everything you dream of, because you deserve nothing but the best in this whole world, my love. ♡
+    </p>
+
+    <div class="signature">With all my love, ♡</div>
+
+  </article>
+
+
+  <div class="hidden" id="memories">
+
+    <div class="rule"></div>
+
+    <h2 class="mem-title">Our little memories</h2>
+
+    <p class="mem-sub">
+      A few moments I'd keep forever.
+    </p>
+
+    <div class="photos">
+
+      <div class="photo-card" style="--tilt:-2deg">
+        <div class="photo-frame">
+          <img src="photo1.jpg" alt="Our photo 1">
+        </div>
+        <div class="photo-caption">♡♡♡♡</div>
+      </div>
+
+      <div class="photo-card" style="--tilt:2deg">
+        <div class="photo-frame">
+          <img src="photo2.jpg" alt="Our photo 2">
+        </div>
+        <div class="photo-caption">♡♡♡♡</div>
+      </div>
+
+      <div class="photo-card" style="--tilt:1.5deg">
+        <div class="photo-frame">
+          <img src="photo3.jpg" alt="Our photo 3">
+        </div>
+        <div class="photo-caption">♡♡♡♡</div>
+      </div>
+
+      <div class="photo-card" style="--tilt:-1.5deg">
+        <div class="photo-frame">
+          <img src="photo4.jpg" alt="Our photo 4">
+        </div>
+        <div class="photo-caption">♡♡♡♡</div>
+      </div>
+
+    </div>
+
+
+<div class="final-card center">
+  <div class="final-label">ONE LAST LITTLE NOTE</div>
+
+  <p class="final-space">
+    If there's one thing I want you to remember, it's that you mean more to me than I could ever put into words. I'm so grateful that life brought you into mine. No matter what happens, you'll always have a special place in my heart. ♡
+  </p>
+
+  <div style="font-size:18px;color:#cf8ca8;margin-top:14px">♡</div>
+</div>
+    <div class="footer">
+      A LITTLE GIFT, MADE JUST FOR ASEIL ♡
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+// Floating decorations
+for(let i=0;i<20;i++){
+  let p=document.createElement('span');
+  p.className='petal';
+  p.textContent=['♡','✧','✿'][i%3];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(10+Math.random()*13)+'s';
+  p.style.animationDelay=(-Math.random()*18)+'s';
+  p.style.fontSize=(12+Math.random()*16)+'px';
+  document.body.appendChild(p);
+}
+
+
+// Password
+const pw=document.getElementById('password');
+
+function unlock(){
+
+  if(pw.value==='26/1/2026'){
+
+    document.getElementById('gate').classList.add('hidden');
+
+    document.getElementById('gift').classList.remove('hidden');
+
+    window.scrollTo({
+      top:0,
+      behavior:'smooth'
+    });
+
+  }else{
+
+    document.getElementById('error').textContent=
+      'That is not the secret password. Try again ♡';
+
+    pw.select();
+
+  }
+}
+
+document.getElementById('unlock').addEventListener('click',unlock);
+
+pw.addEventListener('keydown',e=>{
+  if(e.key==='Enter')unlock();
+});
+
+
+// Envelope
+document.getElementById('envelope').addEventListener('click',function(){
+
+  if(this.classList.contains('open'))return;
+
+  this.classList.add('open');
+
+  document.getElementById('tapText').textContent=
+    'A LETTER, JUST FOR YOU';
+
+  setTimeout(()=>{
+
+    document.getElementById('letter').classList.remove('hidden');
+
+    document.getElementById('memories').classList.remove('hidden');
+
+    setTimeout(()=>{
+
+      document.getElementById('letter').scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+      });
+
+    },150);
+
+  },650);
+
+});
+
+</script>
+
+</body>
+</html>
